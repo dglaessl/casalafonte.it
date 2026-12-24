@@ -52,7 +52,7 @@ await p.fill('#f-in', '2027-06-12');
 await p.fill('#f-out', '2027-06-19');
 await p.fill('#f-ad', '4');
 await p.fill('#f-dog', '1');
-await p.click('#request button[type=submit]');
+await p.press('#f-dog', 'Tab');
 await p.waitForTimeout(500);
 const q = await p.evaluate(() => ({
   shown: !document.getElementById('out').hidden,
@@ -74,6 +74,9 @@ check(await p.isVisible('#faq'), 'Questions panel opens');
 const m = await b.newPage({ viewport: { width: 375, height: 700 } });
 await local(m);
 await m.goto(URL_, { waitUntil: LOCAL ? 'load' : 'networkidle' });
+await m.waitForTimeout(600);
+const hit = await m.evaluate(() => { const r = document.getElementById('hero-check').getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e && e.id === 'hero-check'; });
+check(hit, 'Phone: cookie note does not cover the main button');
 const ov = await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
 check(!ov, 'Phone layout: no sideways scrolling');
 await b.close();
