@@ -3,6 +3,10 @@
 Reads the iCal URL from the AIRBNB_ICAL environment variable (a GitHub secret)
 and writes busy.json with booked or blocked nights as [start, end) date pairs.
 No guest names or other details are written.
+
+Also writes traum.ics, the calendar that Traum-Ferienwohnungen imports. Traum treats the end date
+of an imported booking as its last night, which frees the real last night. The end dates in
+traum.ics are therefore one day later than in the Airbnb calendar. Do not use it anywhere else.
 """
 import datetime, json, os, re, urllib.request
 
@@ -50,3 +54,18 @@ if not same:
     print("busy.json updated:", len(out["busy"]), "spans")
 else:
     print("no change")
+
+# traum.ics: same blocked dates, end date + 1 day (see the note at the top). Fixed DTSTAMP, so the file only changes when dates do.
+lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//casalafonte.it//Traum availability//DE", "CALSCALE:GREGORIAN"]
+for a, b in merged:
+    if b < today:
+        continue
+    lines += ["BEGIN:VEVENT", f"UID:{a:%Y%m%d}-{b:%Y%m%d}@casalafonte.it", "DTSTAMP:20261224T000000Z",
+              f"DTSTART;VALUE=DATE:{a:%Y%m%d}", f"DTEND;VALUE=DATE:{b + datetime.timedelta(days=1):%Y%m%d}",
+              "SUMMARY:Belegt", "END:VEVENT"]
+lines.append("END:VCALENDAR")
+ics = "\r\n".join(lines) + "\r\n"
+old_ics = open("traum.ics", newline="").read() if os.path.exists("traum.ics") else ""
+if ics != old_ics:
+    open("traum.ics", "w", newline="").write(ics)
+    print("traum.ics updated")
