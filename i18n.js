@@ -479,3 +479,8 @@ Object.assign(window.CLF_I18N.it,{"hero_check":"Verifica date e prezzi"});
 Object.assign(window.CLF_I18N.nl,{"hero_check":"Data en prijzen bekijken"});
 Object.assign(window.CLF_I18N.da,{"hero_check":"Se ledige datoer og priser"});
 Object.assign(window.CLF_I18N.fr,{"hero_check":"Voir dates et prix"});
+Object.assign(window.CLF_I18N.de,{"ft_terms":"Mietbedingungen","ft_priv":"Datenschutz"});
+Object.assign(window.CLF_I18N.it,{"ft_terms":"Condizioni di locazione","ft_priv":"Privacy"});
+Object.assign(window.CLF_I18N.nl,{"ft_terms":"Huurvoorwaarden","ft_priv":"Privacy"});
+Object.assign(window.CLF_I18N.da,{"ft_terms":"Lejebetingelser","ft_priv":"Privatliv"});
+Object.assign(window.CLF_I18N.fr,{"ft_terms":"Conditions de location","ft_priv":"Protection des données"});
