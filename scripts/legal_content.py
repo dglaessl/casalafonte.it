@@ -158,7 +158,7 @@ def page(slug, data, tag, head):
         secs.append(f'<section lang="{l}" id="{l}"{hid} data-title="{title}">\n<p><a href="{home}">{BACK[l]}</a></p>\n<h1>{title}</h1>\n{head}<{tag}>\n' + "\n".join(lis) + f"\n</{tag}>\n</section>")
     nav = "".join(f'<a href="?l={l}" hreflang="{l}">{NAMES[l]}</a>' for l in LANGS)
     js = '(function(){var l=new URLSearchParams(location.search).get("l"),s=l&&document.getElementById(l);if(!s||s.tagName!=="SECTION")return;document.querySelectorAll("section").forEach(function(x){x.hidden=x!==s;});document.documentElement.lang=l;document.title="Casa La Fonte \\u00b7 "+s.dataset.title;})();'
-    out = f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">\n<title>Casa La Fonte · {data["en"][0]}</title><style>{CSS}</style></head>\n<body><main><div class="top"><a class="brand" href="/">Casa La Fonte</a></div><nav class="langs">{nav}</nav>\n' + "\n".join(secs) + f"\n</main><script>{js}</script></body></html>\n"
+    out = f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">\n<title>Casa La Fonte · {data["en"][0]}</title><link rel="stylesheet" href="/fonts/fonts.css"><style>{CSS}</style></head>\n<body><main><div class="top"><a class="brand" href="/">Casa La Fonte</a></div><nav class="langs">{nav}</nav>\n' + "\n".join(secs) + f"\n</main><script>{js}</script></body></html>\n"
     os.makedirs(slug, exist_ok=True)
     open(f"{slug}/index.html", "w", encoding="utf-8").write(out)
 

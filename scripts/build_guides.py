@@ -77,8 +77,7 @@ def page(g, l):
 <link rel="canonical" href="{url(g,l)}">
 {alts}<meta property="og:type" content="article"><meta property="og:title" content="{esc(C['h1'])}"><meta property="og:description" content="{esc(C['desc'])}"><meta property="og:image" content="{BASE}img/house-pool.jpg"><meta property="og:url" content="{url(g,l)}">
 <link rel="icon" href="/img/house-pool.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style>
 </head>
