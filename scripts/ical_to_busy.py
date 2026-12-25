@@ -1,71 +1,122 @@
-"""Turn the Airbnb calendar export (iCal) into busy.json for the website.
+"""Build the website's calendar files. Dates only: no guest names or other details are written.
 
-Reads the iCal URL from the AIRBNB_ICAL environment variable (a GitHub secret)
-and writes busy.json with booked or blocked nights as [start, end) date pairs.
-No guest names or other details are written.
+Reads two private links from GitHub secrets:
+  AIRBNB_ICAL  Airbnb's calendar export (already contains the Vrbo bookings)
+  SMOOBU_ICAL  Smoobu's detailed calendar (.../ical/detail/...), optional
 
-Also writes traum.ics, the calendar that Traum-Ferienwohnungen imports. Traum treats the end date
-of an imported booking as its last night, which frees the real last night. The end dates in
-traum.ics are therefore one day later than in the Airbnb calendar. Do not use it anywhere else.
+Writes:
+  busy.json    blocked nights for the website, as [start, end) pairs
+  traum.ics    for Traum-Ferienwohnungen only. Traum treats the end date as the last night, so end
+               dates are one day later here. Do not import it anywhere else.
+  direct.ics   website bookings made in Smoobu, for import into Airbnb. Dates that Smoobu itself took
+               from Airbnb are left out: sending them back would keep cancelled bookings blocked for ever.
 """
-import datetime, json, os, re, urllib.request
+import datetime, json, os, re, sys, urllib.request
 
-url = os.environ.get("AIRBNB_ICAL", "").strip()
-if not url:
-    raise SystemExit("AIRBNB_ICAL is not set")
-req = urllib.request.Request(url, headers={"User-Agent": "casalafonte-availability"})
-text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
-text = re.sub(r"\r?\n[ \t]", "", text)  # unfold long lines
+ONE = datetime.timedelta(days=1)
+
 
 def day(v):
-    v = v.strip()[:8]
     return datetime.date(int(v[:4]), int(v[4:6]), int(v[6:8]))
 
-spans = []
-for ev in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", text, re.S):
-    s = re.search(r"^DTSTART[^:]*:(\d{8})", ev, re.M)
-    e = re.search(r"^DTEND[^:]*:(\d{8})", ev, re.M)
-    if s and e:
-        a, b = day(s.group(1)), day(e.group(1))
-        if b > a:
-            spans.append([a, b])
 
-spans.sort()
-merged = []
-for a, b in spans:
-    if merged and a <= merged[-1][1]:
-        merged[-1][1] = max(merged[-1][1], b)
+def events(text):
+    """All-day events as (start, end, raw text)."""
+    text = re.sub(r"\r?\n[ \t]", "", text)  # unfold long lines
+    out = []
+    for ev in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", text, re.S):
+        s = re.search(r"^DTSTART(?:;VALUE=DATE)?:(\d{8})\s*$", ev, re.M)
+        e = re.search(r"^DTEND(?:;VALUE=DATE)?:(\d{8})\s*$", ev, re.M)
+        if s and e and day(e.group(1)) > day(s.group(1)):
+            out.append((day(s.group(1)), day(e.group(1)), ev))
+    return out
+
+
+def direct_spans(text):
+    """Stays in Smoobu's detailed calendar that did not come from Airbnb."""
+    spans = set()
+    for a, b, ev in events(text):
+        portal = re.search(r"Portal:\s*([^\\\r\n]*)", ev)
+        if portal and "airbnb" in portal.group(1).lower():
+            continue
+        spans.add((a, b))
+    return sorted(spans)
+
+
+def merge(spans):
+    merged = []
+    for a, b in sorted(spans):
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    return merged
+
+
+def ics(spans, name, extra_day):
+    """Fixed DTSTAMP, so the file only changes when dates do."""
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//casalafonte.it//{name}//EN", "CALSCALE:GREGORIAN"]
+    for a, b in spans:
+        end = b + ONE if extra_day else b
+        lines += ["BEGIN:VEVENT", f"UID:{a:%Y%m%d}-{b:%Y%m%d}@casalafonte.it", "DTSTAMP:20261224T000000Z",
+                  f"DTSTART;VALUE=DATE:{a:%Y%m%d}", f"DTEND;VALUE=DATE:{end:%Y%m%d}",
+                  "SUMMARY:" + ("Belegt" if extra_day else "Booked"), "END:VEVENT"]
+    return "\r\n".join(lines + ["END:VCALENDAR"]) + "\r\n"
+
+
+def read(path):
+    return open(path, newline="").read() if os.path.exists(path) else ""
+
+
+def write(path, text):
+    if read(path) != text:
+        open(path, "w", newline="").write(text)
+        print(path, "updated")
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "casalafonte-availability"})
+    text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+    if "BEGIN:VCALENDAR" not in text:
+        raise ValueError("not a calendar")
+    return text
+
+
+def main():
+    today = datetime.date.today()
+    failed = False
+
+    smoobu = os.environ.get("SMOOBU_ICAL", "").strip()
+    direct = [(a, b) for a, b, _ in events(read("direct.ics"))]  # keep the last known state if Smoobu fails
+    if not smoobu:
+        direct = []
+        print("SMOOBU_ICAL is not set: no website bookings")
     else:
-        merged.append([a, b])
+        try:
+            if "/ical/detail/" not in smoobu:
+                raise ValueError("SMOOBU_ICAL must be the detailed link (/ical/detail/)")
+            direct = direct_spans(fetch(smoobu))
+        except Exception as err:
+            failed = True
+            print("Smoobu calendar could not be read, keeping the last dates:", type(err).__name__)
+    direct = [(a, b) for a, b in direct if b >= today]
+    write("direct.ics", ics(direct, "Website bookings", False))
 
-today = datetime.date.today()
-out = {
-    "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
-    "busy": [[a.isoformat(), b.isoformat()] for a, b in merged if b >= today],
-}
-new = json.dumps(out, indent=0)
-old = open("busy.json").read() if os.path.exists("busy.json") else ""
-try:
-    same = json.loads(old).get("busy") == out["busy"]
-except Exception:
-    same = False
-if not same:
-    open("busy.json", "w").write(new + "\n")
-    print("busy.json updated:", len(out["busy"]), "spans")
-else:
-    print("no change")
+    airbnb = os.environ.get("AIRBNB_ICAL", "").strip()
+    if not airbnb:
+        raise SystemExit("AIRBNB_ICAL is not set")
+    merged = [s for s in merge([(a, b) for a, b, _ in events(fetch(airbnb))] + direct) if s[1] >= today]
+    busy = [[a.isoformat(), b.isoformat()] for a, b in merged]
+    try:
+        same = json.loads(read("busy.json")).get("busy") == busy
+    except Exception:
+        same = False
+    if not same:
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
+        write("busy.json", json.dumps({"updated": now, "busy": busy}, indent=0) + "\n")
+    write("traum.ics", ics(merged, "Traum availability", True))
+    return 1 if failed else 0
 
-# traum.ics: same blocked dates, end date + 1 day (see the note at the top). Fixed DTSTAMP, so the file only changes when dates do.
-lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//casalafonte.it//Traum availability//DE", "CALSCALE:GREGORIAN"]
-for a, b in merged:
-    if b < today:
-        continue
-    lines += ["BEGIN:VEVENT", f"UID:{a:%Y%m%d}-{b:%Y%m%d}@casalafonte.it", "DTSTAMP:20261224T000000Z",
-              f"DTSTART;VALUE=DATE:{a:%Y%m%d}", f"DTEND;VALUE=DATE:{b + datetime.timedelta(days=1):%Y%m%d}",
-              "SUMMARY:Belegt", "END:VEVENT"]
-lines.append("END:VCALENDAR")
-ics = "\r\n".join(lines) + "\r\n"
-old_ics = open("traum.ics", newline="").read() if os.path.exists("traum.ics") else ""
-if ics != old_ics:
-    open("traum.ics", "w", newline="").write(ics)
-    print("traum.ics updated")
+
+if __name__ == "__main__":
+    sys.exit(main())

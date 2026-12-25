@@ -2,7 +2,7 @@ name: Update availability
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,13 +16,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Read Airbnb calendar
+      - name: Read calendars
+        id: read
         env:
           AIRBNB_ICAL: ${{ secrets.AIRBNB_ICAL }}
+          SMOOBU_ICAL: ${{ secrets.SMOOBU_ICAL }}
         run: python scripts/ical_to_busy.py
       - name: Commit if changed
+        if: always()
         run: |
-          git add busy.json traum.ics
+          git add busy.json traum.ics direct.ics
           if ! git diff --cached --quiet; then
             git config user.name "availability-bot"
             git config user.email "actions@users.noreply.github.com"
