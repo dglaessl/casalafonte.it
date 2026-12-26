@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# Started every 10 minutes by scripts/calendar-timer; GitHub's own schedule is only the backup.
+concurrency:
+  group: availability
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -30,5 +35,6 @@ jobs:
             git config user.name "availability-bot"
             git config user.email "actions@users.noreply.github.com"
             git commit -m "Update availability"
+            git pull --rebase
             git push
           fi
