@@ -75,7 +75,7 @@ const m = await b.newPage({ viewport: { width: 375, height: 700 } });
 await local(m);
 await m.goto(URL_, { waitUntil: LOCAL ? 'load' : 'networkidle' });
 await m.waitForTimeout(600);
-const hit = await m.evaluate(() => { const r = document.getElementById('hero-book').getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e && e.id === 'hero-check'; });
+const hit = await m.evaluate(() => { const r = document.getElementById('hero-book').getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e && e.id === 'hero-book'; });
 check(hit, 'Phone: cookie note does not cover the main button');
 const ov = await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
 check(!ov, 'Phone layout: no sideways scrolling');
