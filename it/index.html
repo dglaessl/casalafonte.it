@@ -250,6 +250,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 .upd{font-size:.8rem;color:var(--soft);margin-top:1rem}
 .quote{display:grid;gap:.25rem;font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .quote b{color:var(--ink);font-weight:400}
+.bk{display:grid;gap:.45rem;justify-items:start;font-size:.95rem;color:var(--muted)}.bk[hidden],.bk p[hidden]{display:none}.bk p{margin:0}.bk .btn{padding:.95rem 2rem;font-size:1rem;margin:.3rem 0 .2rem}.booking-on #mailbtn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--sage)}
 .direct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,48px)}
 .direct div{border-top:1px solid var(--rule);padding:1.1rem 0;display:grid;gap:.3rem;align-content:start}
 .direct h3{font-size:1.25rem}
@@ -584,8 +585,8 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
       <div class="steps">
         <h3 data-i18n="how_h">Come prenotare</h3>
         <ol>
-          <li data-i18n="s1">Inviateci le vostre date. Cerchiamo di rispondere entro un giorno.</li>
-          <li data-i18n="s2">Vi mandiamo un breve contratto di locazione. Un acconto del 30% con carta (link sicuro Stripe) o bonifico conferma la prenotazione.</li>
+          <li data-i18n="s1">Scegliete le date e prenotate online, oppure inviateci una richiesta. Cerchiamo di rispondere entro un giorno.</li>
+          <li data-i18n="s2">Con la prenotazione online, un acconto del 30% con carta conferma subito il soggiorno. Con una richiesta potete pagare anche con bonifico.</li>
           <li data-i18n="s3">Il saldo è dovuto 30 giorni prima dell'arrivo.</li>
           <li data-i18n="s4">Se cancellate fino a 60 giorni prima dell'arrivo, vi rimborsiamo interamente l'acconto. Dopo, quanto già pagato (l'acconto e, una volta versato, il saldo) non è rimborsabile, a meno che non riusciamo a riaffittare le vostre date.</li>
           <li data-i18n="s5">Due giorni prima dell'arrivo, il nostro team di Convivum a Volterra vi invia tutti i dettagli per il check-in.</li>
@@ -608,7 +609,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
     </div>
 
     <form id="request" novalidate>
-      <h3 data-i18n="rq_h">Richiedete le vostre date</h3>
+      <h3 data-i18n="rq_h">Prenotate o richiedete le vostre date</h3>
       <div class="row">
         <label for="f-in"><span data-i18n="fl_in">Arrivo</span><input id="f-in" type="date" required></label>
         <label for="f-out"><span data-i18n="fl_out">Partenza</span><input id="f-out" type="date" required></label>
@@ -621,6 +622,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
       <div class="out" id="out" hidden>
         <p class="est" id="est" role="status"></p>
         <div class="quote" id="quote"></div>
+        <div class="bk" id="bookrow" hidden><a class="btn" id="booknow" href="#" data-i18n="book_now">Prenota ora</a><p id="bk-dog" hidden data-i18n="bk_dog">Nella pagina successiva impostate “Dogs” (cani) su 1.</p><p data-i18n="bk_note">Versate l’acconto del 30% con carta sulla pagina sicura del nostro partner Smoobu e il soggiorno è subito confermato.</p><p data-i18n="bk_or">Avete domande o preferite il bonifico? Inviateci una richiesta qui sotto.</p></div>
       </div>
       <div class="row">
         <label for="f-name"><span data-i18n="fl_name">Il vostro nome</span><input id="f-name" autocomplete="name" required></label>
@@ -812,9 +814,9 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
 <aside class="faq" id="faq" hidden aria-labelledby="faq-h">
   <div class="faq-top"><h3 id="faq-h" data-i18n="faq_h">Domande e risposte</h3><button class="faq-x" id="faq-x" type="button" aria-label="Close"><span aria-hidden="true">×</span></button></div>
   <div class="faq-list">
-      <details><summary data-i18n="fq1">Come si prenota direttamente?</summary><p data-i18n="fa1">Inserite le date nel modulo sotto Prezzi e inviateci la richiesta. Cerchiamo di rispondere entro un giorno con un breve contratto d’affitto; un acconto del 30% con carta (link sicuro Stripe) o bonifico conferma la prenotazione.</p></details>
+      <details><summary data-i18n="fq1">Come si prenota direttamente?</summary><p data-i18n="fa1">Inserite le date nel modulo sotto Prezzi. Se sono libere e manca almeno un mese all’arrivo, scegliete “Prenota ora” e versate l’acconto del 30% con carta: il soggiorno è subito confermato. Potete anche inviarci una richiesta; cerchiamo di rispondere entro un giorno.</p></details>
       <details><summary data-i18n="fq2">Quanto costa il soggiorno?</summary><p data-i18n="fa2">Inserite le date nel modulo e premete “Vedi il prezzo”: il totale appare subito. Pulizia finale, biancheria, asciugamani e riscaldamento della piscina sono inclusi, senza costi di servizio.</p></details>
-      <details><summary data-i18n="fq3">Quando possiamo venire?</summary><p data-i18n="fa3">La casa è aperta dal 25 marzo al 31 ottobre. Inviateci le vostre date e cerchiamo di dirvi entro un giorno se sono libere.</p></details>
+      <details><summary data-i18n="fq3">Quando possiamo venire?</summary><p data-i18n="fa3">La casa è aperta dal 25 marzo al 31 ottobre. Il calendario sotto Prezzi mostra le date libere.</p></details>
       <details><summary data-i18n="fq4">Quanti ospiti può accogliere?</summary><p data-i18n="fa4">Fino a sette: Casa principale – Camera 1 (letto king-size), Casa principale – Camera 2 (letto queen-size), Dépendance – Camera (letto queen-size), una dormeuse incassata in soggiorno e un divano letto singolo da mettere dove volete. È disponibile una culla.</p></details>
       <details><summary data-i18n="fq5">Qual è il soggiorno minimo?</summary><p data-i18n="fa5">Quattro notti in primavera, giugno, settembre e ottobre. Sette notti a luglio e agosto.</p></details>
       <details><summary data-i18n="fq6">La piscina è privata e riscaldata?</summary><p data-i18n="fa6">Sì. La piscina di acqua salata è solo per il vostro gruppo ed è riscaldata con una pompa di calore.</p></details>
@@ -833,7 +835,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
 </div>
 
 <script src="/i18n.js"></script>
-<script>window.CLF_REQ_URL="https://script.google.com/macros/s/AKfycbzhF8wWPgn2hmz6goyFnO2SijirUKS4uwp1agHJ6Hqs6nS-qVWrV2eyb8zGz99Aow7kNA/exec";/* booking-request web app URL (scripts/request-form/Code.gs); empty = email fallback */</script>
+<script>window.CLF_INSTANT=true;/* "Book now" button; set to false to switch online booking off */window.CLF_REQ_URL="https://script.google.com/macros/s/AKfycbzhF8wWPgn2hmz6goyFnO2SijirUKS4uwp1agHJ6Hqs6nS-qVWrV2eyb8zGz99Aow7kNA/exec";/* booking-request web app URL (scripts/request-form/Code.gs); empty = email fallback */</script>
 <script>
 (function(){
 var SEASONS=[
@@ -847,8 +849,9 @@ var SEASONS=[
 // Direct price = 10% below the Airbnb/Vrbo guest total for up to 4 guests (no extra-guest fee on the website): platform nightly rate, minus their 10% weekly / 20% monthly discount, plus the €240 cleaning fee.
 var CLEAN=240,DIRECT=0.9;
 function disc(n){return n>=28?0.2:(n>=7?0.1:0);}
-function direct(sub,n){return Math.floor(DIRECT*(sub*(1-disc(n))+CLEAN)/5)*5;}
-SEASONS.forEach(function(s){s.price=Math.ceil(direct(s.plat*7,7)/7/5)*5;});
+function direct(sub,n){return cents(DIRECT*(sub*(1-disc(n))+CLEAN));}/* exact to the cent, the same amount as in Smoobu */
+function cents(x){return Math.round(x*100+1e-6)/100;}
+SEASONS.forEach(function(s){s.price=Math.ceil(Math.floor(direct(s.plat*7,7)/5)*5/7/5)*5;});
 var D=window.CLF_I18N||{};
 D.en=Object.assign({se1:"Spring, 25 March – 31 May",seh1:"Easter 2027, 25 March – 5 April",seh2:"Ascension and Pentecost 2027, 6 – 26 May",se2:"June",se3:"July and August",se4:"September",se5:"October",
  minn:"minimum {n} nights",av_upd:"Updated {d}",av_pick:"Tap your arrival day, then your departure day.",av_pick2:"Now tap your departure day.",av_picked:"{a} – {b} selected. The price is below.",av_clash:"That stay includes a booked night. Please choose other dates.",clash:"Some of these nights are already booked; see the calendar above.",q_dep:"30% deposit to confirm",q_bal:"Balance due by {d}",q_now:"Arrival is less than 30 days away, so the full amount is due on booking.",q_cx:"Full refund of the deposit if you cancel by {d}",q_cx0:"Arrival is less than 60 days away, so payments are non-refundable unless we can rebook your dates.",q_name:"Add your name and email to send the request.",q_pet:"Pet fee, per stay (included above)",body_dog:"We would like to bring {d} dog(s).",fill2:"Please add your arrival and departure dates.",pn:"per night",nights:"nights",est:"Your stay",allin:"all-inclusive",
@@ -858,7 +861,7 @@ document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttrib
 var LANGS=["en","de","it","nl","da","fr"],lang="en";
 function f(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k];});}
 function t(k){return (D[lang]&&D[lang][k]!=null)?D[lang][k]:D.en[k];}
-function eur(n){return "€ "+n.toLocaleString("de-DE");}
+function eur(n){return "€ "+n.toLocaleString("de-DE",n%1?{minimumFractionDigits:2,maximumFractionDigits:2}:{});}
 function rates(){var h="";SEASONS.forEach(function(s){h+='<div class="rate"><span>'+t(s.k)+'</span><span class="p">'+eur(s.price)+'</span><small>'+f(t("minn"),{n:s.min})+'</small><small>'+t("pn")+'</small></div>';});document.getElementById("rates").innerHTML=h;}
 function setLang(l){if(LANGS.indexOf(l)<0)l="en";lang=l;document.documentElement.lang=l;document.querySelectorAll("a.lgl").forEach(function(x){x.href=x.dataset.h+(l==="en"?"":"?l="+l);});document.title=t("meta_t");var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",t("meta_d"));document.querySelectorAll("[data-i18n]").forEach(function(el){el.innerHTML=t(el.getAttribute("data-i18n"));});LANGS.forEach(function(k){document.getElementById("l-"+k).setAttribute("aria-pressed",String(k===l));});var ls=document.getElementById("lang-sel");if(ls)ls.value=l;document.querySelectorAll("a.wa").forEach(function(a){a.href="https://wa.me/"+a.getAttribute("data-wa")+"?text="+encodeURIComponent(t("wa_txt"));});rates();cal();try{localStorage.setItem("clf-lang",l);}catch(e){}if(!document.getElementById("out").hidden)build();}
 function season(d){var x=(d.getUTCMonth()+1)*100+d.getUTCDate();var L=SEASONS.filter(function(s){return s.hol;}).concat(SEASONS.filter(function(s){return !s.hol;}));for(var i=0;i<L.length;i++){var s=L[i];if(x>=s.from[0]*100+s.from[1]&&x<=s.to[0]*100+s.to[1])return s;}return null;}
@@ -893,6 +896,7 @@ function build(){
  var name=v("f-name"),email=v("f-email"),di=v("f-in"),dout=v("f-out"),a=+v("f-ad")||0,c=+v("f-ch")||0,dg=+v("f-dog")||0,msg=v("f-msg");
  var est=document.getElementById("est"),q=document.getElementById("quote");est.className="est";q.innerHTML="";document.getElementById("out").hidden=false;
  var mb=document.getElementById("mailbtn");
+ document.getElementById("bookrow").hidden=true;document.getElementById("request").classList.remove("booking-on");
  if(!di||!dout){est.textContent=t("fill2");est.className="err";return;}
  var d1=new Date(di+"T00:00:00Z"),d2=new Date(dout+"T00:00:00Z"),n=Math.round((d2-d1)/864e5),total=0,minN=0,notes=[],clash=false;
  if(n<=0)notes.push(t("order"));else{for(var i=0;i<n;i++){var day=new Date(d1.getTime()+i*864e5),s=season(day);if(!s){notes=[t("closed")];total=0;break;}total+=s.plat;minN=Math.max(minN,s.min);if(booked(day.toISOString().slice(0,10)))clash=true;}if(total&&n<minN)notes.push(f(t("short"),{n:minN}));}
@@ -901,8 +905,11 @@ function build(){
  var pet=(total&&dg>0)?75:0;total+=pet;
  est.textContent=(total?t("est")+": "+eur(total)+" · "+n+" "+t("nights")+", "+t("allin"):"")+(notes.length?(total?" · ":"")+notes.join(" "):"");
  if(!total||clash)est.className=total?"est":"err";
- if(total){var dep=Math.round(total*0.3),today=new Date().toISOString().slice(0,10),bal=isoAdd(di,-30),cx=isoAdd(di,-60);
-  q.innerHTML=(pet?'<span>'+t("q_pet")+': <b>'+eur(pet)+'</b></span>':'')+'<span>'+t("q_dep")+': <b>'+eur(dep)+'</b></span><span>'+(bal>today?f(t("q_bal"),{d:ds(bal)})+': <b>'+eur(total-dep)+'</b>':t("q_now"))+'</span><span>'+(cx>today?f(t("q_cx"),{d:ds(cx)}):t("q_cx0"))+'</span>';}
+ if(total){var dep=cents(total*0.3),today=new Date().toISOString().slice(0,10),bal=isoAdd(di,-30),cx=isoAdd(di,-60);
+  q.innerHTML=(pet?'<span>'+t("q_pet")+': <b>'+eur(pet)+'</b></span>':'')+'<span>'+t("q_dep")+': <b>'+eur(dep)+'</b></span><span>'+(bal>today?f(t("q_bal"),{d:ds(bal)})+': <b>'+eur(cents(total-dep))+'</b>':t("q_now"))+'</span><span>'+(cx>today?f(t("q_cx"),{d:ds(cx)}):t("q_cx0"))+'</span>';}
+  var smb=function(x){return x.slice(8)+"/"+x.slice(5,7)+"/"+x.slice(0,4);},bk=!!(window.CLF_INSTANT&&total&&!notes.length&&a>0&&a+c<=7&&di>isoAdd(new Date().toISOString().slice(0,10),30));
+ document.getElementById("bookrow").hidden=!bk;document.getElementById("bk-dog").hidden=!dg;document.getElementById("request").classList.toggle("booking-on",bk);
+ document.getElementById("booknow").href=bk?"https://booking.smoobu.com/9A1956940?apartmentId=3598895&arrivalDate="+smb(di)+"&departureDate="+smb(dout)+"&adults="+a+"&children="+c+"&loadForCurrentDate=true":"#";
  mb.hidden=false;
  lastText=t("hello")+"\n\n"+f(t("body"),{in:ds(di),out:ds(dout),n:n>0?n:"?",a:a,c:c})+(dg?" "+f(t("body_dog"),{d:dg}):"")+(total?"\n"+t("est")+": "+eur(total):"")+(msg?"\n\n"+msg:"")+"\n\n"+t("sign")+"\n"+name+"\n"+email;
  mb.href="mailto:dglaessl@gmail.com?subject="+encodeURIComponent(t("subj"))+"&body="+encodeURIComponent(lastText);
@@ -914,7 +921,7 @@ document.querySelectorAll("a.wa").forEach(function(a){a.addEventListener("click"
 document.getElementById("request").addEventListener("submit",function(e){e.preventDefault();document.getElementById("mailbtn").click();});
 var REQ=window.CLF_REQ_URL||"",sending=false;
 document.getElementById("mailbtn").addEventListener("click",function(e){build();var miss=["f-in","f-out","f-name","f-email"].filter(function(id){var el=document.getElementById(id);return !el.value.trim()||!el.checkValidity();})[0];if(miss){e.preventDefault();e.stopImmediatePropagation();document.getElementById("sendst").textContent=t(miss==="f-in"||miss==="f-out"?"fill2":"q_name");document.getElementById(miss).focus();return;}var es=document.getElementById("est");if(es.className==="err"||document.getElementById("mailbtn").hidden){e.preventDefault();e.stopImmediatePropagation();es.scrollIntoView({block:"center"});return;}if(!REQ)return;e.preventDefault();if(sending)return;var st=document.getElementById("sendst"),mb=this,href=mb.href;sending=true;st.textContent=t("sending");
- var est=document.getElementById("est").textContent,m=/€ ?[\d.]+/.exec(est);
+ var est=document.getElementById("est").textContent,m=/€ ?[\d.,]*\d/.exec(est);
  fetch(REQ,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:v("f-name"),email:v("f-email"),"in":v("f-in"),out:v("f-out"),adults:v("f-ad"),children:v("f-ch"),dogs:v("f-dog"),msg:v("f-msg"),total:m?m[0]:"",lang:lang,page:location.pathname,hp:v("f-web")})})
  .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)throw 0;st.textContent=t("sent");mb.hidden=true;if(window.clfConv)window.clfConv("request_sent");})
  .catch(function(){st.textContent=t("sendfail");if(window.clfEv)window.clfEv("request_send_failed");setTimeout(function(){location.href=href;},1500);})
@@ -944,6 +951,7 @@ function conv(m){ev("conversion",{send_to:"AW-18537138830/xeh3CMzIyakdEI6VmYdF",
 window.clfConv=conv;window.clfEv=ev;
 document.getElementById("mailbtn").addEventListener("click",function(){if(!window.CLF_REQ_URL)conv("request_form");});
 document.getElementById("copy").addEventListener("click",function(){conv("copy_message");});
+document.getElementById("booknow").addEventListener("click",function(){ev("begin_checkout",{currency:"EUR"});});
 /* Funnel steps (secondary conversions in Google Ads, not used for bidding): visitor saw the request form, visitor started filling it in. Each fires once per page view. */
 (function(){var f=document.getElementById("request");if(!f)return;var seen=false,started=false;
 function seenNow(){if(seen)return;seen=true;ev("conversion",{send_to:"AW-18537138830/ehVuCLX7nbUdEI6VmYdF"});ev("request_form_seen");}
