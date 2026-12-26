@@ -39,6 +39,7 @@ gtag("js",new Date());gtag("config","AW-18537138830");
 <style>
 /* Layout: a calm, quiet book about one house. One reading column, wide margins, photographs that breathe, hairline rules instead of boxes. */
 :root{
+  --cta:#a35c2e;
   --paper:#f5eee3; --paper-2:#ece2d2; --ink:#2e2721; --muted:#6f6357; --soft:#a08f7c; --rule:#e2d6c4;
   --sage:#5e6a55; --sage-ink:#ffffff; --sun:#b5703f;
   --f-display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
@@ -88,6 +89,13 @@ b,strong{font-weight:500}
 @media (max-width:600px){.langs{display:none}.lang-sel{display:block}}
 @media (max-width:420px){.nav .wrap{gap:.5rem}.brand{font-size:1.1rem}.links{gap:.45rem}.langs button{padding:.2rem .25rem}.book{padding:.34rem .7rem;font-size:.76rem}.lang-sel{padding:.28rem .35rem}}
 @media (max-width:350px){.nav .wrap{padding-left:12px;padding-right:12px}.brand{font-size:1rem}.book{font-size:.68rem;padding:.3rem .5rem}.lang-sel{font-size:.66rem}}
+
+/* one look for every booking button: header, hero, form, dialogs, questions */
+.cta,.links a.cta,.nav.solid .links a.cta{font-family:var(--f-ui);font-size:.95rem;font-weight:500;letter-spacing:.01em;line-height:1.2;background:var(--cta);color:#fff;border:0;border-radius:999px;padding:.85rem 1.6rem;text-decoration:none;white-space:nowrap;display:inline-block;cursor:pointer;transition:background .2s}
+.cta:hover{background:color-mix(in srgb,var(--cta) 86%,#000)}
+.links a.cta,.nav.solid .links a.cta{font-size:.88rem;padding:.62rem 1.2rem}
+@media (max-width:420px){.links a.cta,.nav.solid .links a.cta{font-size:.8rem;padding:.55rem .85rem}}
+@media (max-width:350px){.links a.cta,.nav.solid .links a.cta{font-size:.7rem;padding:.45rem .6rem}}
 
 /* hero */
 .hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;color:#fff;background:#4a3f33}
@@ -250,7 +258,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 .upd{font-size:.8rem;color:var(--soft);margin-top:1rem}
 .quote{display:grid;gap:.25rem;font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .quote b{color:var(--ink);font-weight:400}
-.bk{display:grid;gap:.45rem;justify-items:start;font-size:.95rem;color:var(--muted)}.bk[hidden],.bk p[hidden]{display:none}.bk p{margin:0}.bk .btn{padding:.95rem 2rem;font-size:1rem;margin:.3rem 0 .2rem}.booking-on #mailbtn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--sage)}
+.bk{display:grid;gap:.45rem;justify-items:start;font-size:.95rem;color:var(--muted)}.bk[hidden],.bk p[hidden]{display:none}.bk p{margin:0}.bk .cta{margin:.3rem 0 .2rem}.booking-on #mailbtn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--sage)}
 .direct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,48px)}
 .direct div{border-top:1px solid var(--rule);padding:1.1rem 0;display:grid;gap:.3rem;align-content:start}
 .direct h3{font-size:1.25rem}
@@ -388,8 +396,7 @@ body.locked{overflow:hidden}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;margin-top:1.4rem}
 .hbtn{font-family:var(--f-ui);font-size:.8rem;letter-spacing:.03em;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding:.2rem 0;opacity:.9;transition:opacity .2s,border-color .2s}
 .hbtn:hover{opacity:1;border-bottom-color:#fff}
-.hmain{background:#fff;color:#1f2a24;border:0;padding:.7rem 1.3rem;border-radius:2px;font-weight:600;opacity:1;flex-basis:100%;max-width:max-content}
-.hmain:hover{background:#f1ede4}
+.hnote{flex-basis:100%;margin:.55rem 0 .7rem;color:#fff;font-family:var(--f-ui);font-size:.86rem;line-height:1.45;opacity:.95}
 .foot-links{margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--rule);justify-content:flex-start!important;gap:.5rem 1.6rem!important}
 .foot-links a{color:var(--ink);text-decoration:none}.foot-links a:hover{text-decoration:underline}
 section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
@@ -409,7 +416,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
       <div class="langs" role="group" aria-label="Language">
         <button type="button" id="l-en" data-l="en">EN</button><button type="button" id="l-de" data-l="de">DE</button><button type="button" id="l-it" data-l="it">IT</button><button type="button" id="l-nl" data-l="nl">NL</button><button type="button" id="l-da" data-l="da">DA</button><button type="button" id="l-fr" data-l="fr">FR</button>
       </div>
-      <a class="book" href="#request" data-i18n="nav_book">Réserver</a>
+      <a class="cta" href="#request" data-i18n="nav_book">Réservation immédiate</a>
       <button class="menu-btn" type="button" id="menu-btn" aria-controls="menu" aria-expanded="false"><span class="bars" aria-hidden="true"></span><span class="vh" data-i18n="nav_menu">Menu</span></button>
     </div>
   </div>
@@ -434,7 +441,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
     <p class="place">San Dalmazio, Toscana</p>
     <h1>Casa La Fonte</h1>
     <p class="sub" data-i18n="hero_sub">Une élégante ferme séculaire, avec maison d’amis et piscine privée chauffée, à l’orée paisible d’un village perché entre Volterra et la mer.</p>
-    <div class="hero-cta"><a class="hbtn hmain" id="hero-check" href="#prices" data-i18n="hero_check">Voir dates et prix</a><a class="hbtn" href="#photos" data-i18n="btn_photos">Galerie photos</a><a class="hbtn" href="#glance" data-i18n="btn_glance">La maison en bref</a></div>
+    <div class="hero-cta"><a class="cta" id="hero-book" href="#request" data-i18n="nav_book">Réservation immédiate</a><p class="hnote" data-i18n="hero_note">Choisissez vos dates, réglez un acompte de 30 % par carte, et votre séjour est confirmé.</p><a class="hbtn" id="hero-check" href="#prices" data-i18n="hero_check">Voir dates et prix</a><a class="hbtn" href="#photos" data-i18n="btn_photos">Galerie photos</a><a class="hbtn" href="#glance" data-i18n="btn_glance">La maison en bref</a></div>
   </div>
 </header>
 
@@ -609,7 +616,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
     </div>
 
     <form id="request" novalidate>
-      <h3 data-i18n="rq_h">Réservez ou demandez vos dates</h3>
+      <h3 data-i18n="rq_h">Réservez immédiatement ou envoyez une demande</h3>
       <div class="row">
         <label for="f-in"><span data-i18n="fl_in">Arrivée</span><input id="f-in" type="date" required></label>
         <label for="f-out"><span data-i18n="fl_out">Départ</span><input id="f-out" type="date" required></label>
@@ -622,7 +629,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
       <div class="out" id="out" hidden>
         <p class="est" id="est" role="status"></p>
         <div class="quote" id="quote"></div>
-        <div class="bk" id="bookrow" hidden><a class="btn" id="booknow" href="#" data-i18n="book_now">Réserver maintenant</a><p id="bk-dog" hidden data-i18n="bk_dog">Sur la page suivante, réglez « Dogs » (chiens) sur 1.</p><p data-i18n="bk_note">Vous réglez l’acompte de 30 % par carte sur la page sécurisée de notre partenaire Smoobu, et votre séjour est aussitôt confirmé.</p><p data-i18n="bk_or">Des questions, ou vous préférez un virement ? Envoyez-nous une demande ci-dessous.</p></div>
+        <div class="bk" id="bookrow" hidden><a class="cta" id="booknow" href="#" data-i18n="book_now">Réservation immédiate</a><p id="bk-dog" hidden data-i18n="bk_dog">Sur la page suivante, réglez « Dogs » (chiens) sur 1.</p><p data-i18n="bk_note">Vous réglez l’acompte de 30 % par carte sur la page sécurisée de notre partenaire Smoobu, et votre séjour est aussitôt confirmé.</p><p data-i18n="bk_or">Des questions, ou vous préférez un virement ? Envoyez-nous une demande ci-dessous.</p></div>
       </div>
       <div class="row">
         <label for="f-name"><span data-i18n="fl_name">Votre nom</span><input id="f-name" autocomplete="name" required></label>
@@ -794,7 +801,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
       <div class="gsec" id="g_ter"><div><h3 data-i18n="g_ter_h">Terrasses et loggia</h3><p class="where" data-i18n="g_ter_w">Dehors</p></div><div class="ggrid"><button type="button" data-full="/img/g/29.webp"><img src="/img/g/29-sm.webp" alt="Terraces and loggia" loading="lazy" width="640" height="427"></button><button type="button" data-full="/img/g/30.webp"><img src="/img/g/30-sm.webp" alt="Terraces and loggia" loading="lazy" width="640" height="480"></button><button type="button" data-full="/img/g/25.webp"><img src="/img/g/25-sm.webp" alt="Terraces and loggia" loading="lazy" width="640" height="480"></button><button type="button" data-full="/img/g/35.webp"><img src="/img/g/35-sm.webp" alt="Terraces and loggia" loading="lazy" width="640" height="480"></button></div></div>
       <div class="gsec" id="g_ext"><div><h3 data-i18n="g_ext_h">La maison vue de dehors</h3><p class="where" data-i18n="g_ext_w">Dehors</p></div><div class="ggrid"><button type="button" data-full="/img/g/31.webp"><img src="/img/g/31-sm.webp" alt="The house from outside" loading="lazy" width="640" height="427"></button><button type="button" data-full="/img/g/34.webp"><img src="/img/g/34-sm.webp" alt="The house from outside" loading="lazy" width="640" height="480"></button><button type="button" data-full="/img/g/36.webp"><img src="/img/g/36-sm.webp" alt="The house from outside" loading="lazy" width="640" height="288"></button><button type="button" data-full="/img/g/37.webp"><img src="/img/g/37-sm.webp" alt="The house from outside" loading="lazy" width="640" height="288"></button><button type="button" data-full="/img/g/38.webp"><img src="/img/g/38-sm.webp" alt="The house from outside" loading="lazy" width="640" height="288"></button><button type="button" data-full="/img/g/32.webp"><img src="/img/g/32-sm.webp" alt="The house from outside" loading="lazy" width="640" height="427"></button><button type="button" data-full="/img/g/33.webp"><img src="/img/g/33-sm.webp" alt="The house from outside" loading="lazy" width="640" height="480"></button><button type="button" data-full="/img/g/39.webp"><img src="/img/g/39-sm.webp" alt="The house from outside" loading="lazy" width="640" height="288"></button><button type="button" data-full="/img/g/40.webp"><img src="/img/g/40-sm.webp" alt="The house from outside" loading="lazy" width="640" height="288"></button></div></div>
       <div class="gsec" id="g_vil"><div><h3 data-i18n="g_vil_h">Le village</h3><p class="where" data-i18n="g_vil_w">San Dalmazio</p></div><div class="ggrid"><button type="button" data-full="/img/g/41.webp"><img src="/img/g/41-sm.webp" alt="The village" loading="lazy" width="640" height="288"></button><button type="button" data-full="/img/g/42.webp"><img src="/img/g/42-sm.webp" alt="The village" loading="lazy" width="375" height="640"></button></div></div>
-      <div class="gl-foot"><a class="btn" href="#request" data-close data-i18n="nav_book">Réserver</a><a class="ghost" href="#glance" data-i18n="btn_glance">La maison en bref</a></div>
+      <div class="gl-foot"><a class="cta" href="#request" data-close data-i18n="nav_book">Réservation immédiate</a><a class="ghost" href="#glance" data-i18n="btn_glance">La maison en bref</a></div>
   </div></div>
 </div>
 <div class="lbx" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo"><img id="lb-img" alt=""><button class="lb-x" type="button" id="lb-x" data-i18n="close">Fermer</button><button class="lb-p" type="button" id="lb-p" aria-label="Previous">‹</button><button class="lb-n" type="button" id="lb-n" aria-label="Next">›</button><p class="lb-c" id="lb-c"></p></div>
@@ -806,7 +813,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
       <div><b>7</b><span data-i18n="fg1">personnes</span></div><div><b>3</b><span data-i18n="fg2">chambres</span></div><div><b>2</b><span data-i18n="fg3">salles de bains</span></div><div><b>2</b><span data-i18n="fg4">maisons</span></div><div><b>1</b><span data-i18n="fg5">piscine chauffée</span></div>
     </div>
     <div class="gl"><div><h3 data-i18n="gs_h">Couchage</h3><ul><li data-i18n="gs1">Maison principale – Chambre 1 : lit king-size, lit bébé sur demande</li><li data-i18n="gs2">Maison principale – Chambre 2 : lit queen-size</li><li data-i18n="gs3">Maison d’amis – Chambre : lit queen-size, dans un bâtiment à part</li><li data-i18n="gs4">Salon : lit de repos intégré pour une septième personne</li><li data-i18n="gs5">Un canapé-lit simple pour n’importe quelle pièce</li><li data-i18n="gs6">Linge de lit et serviettes, oreillers et couvertures en plus</li><li data-i18n="gs7">Un ventilateur dans chaque chambre</li></ul></div><div><h3 data-i18n="gb_h">Salles de bains</h3><ul><li data-i18n="gb1">2 salles de bains avec douche : une dans la maison principale, une dans la maison d’amis</li><li data-i18n="gb2">Douche extérieure près de la piscine</li><li data-i18n="gb3">Sèche-cheveux</li><li data-i18n="gb4">Eau chaude issue de la géothermie</li></ul></div><div><h3 data-i18n="gk_h">Cuisine et repas</h3><ul><li data-i18n="gk1">Cuisine avec grand îlot</li><li data-i18n="gk2">Four, plaque de cuisson, lave-vaisselle, réfrigérateur et congélateur</li><li data-i18n="gk3">Machine à espresso et cafetière à piston</li><li data-i18n="gk4">Blender, plaques de four, verres à vin</li><li data-i18n="gk5">Table en chêne pour huit</li><li data-i18n="gk6">Chaise haute sur demande</li></ul></div><div><h3 data-i18n="gv_h">Vivre</h3><ul><li data-i18n="gv1">Salon avec canapés et coin lecture</li><li data-i18n="gv2">Un mur de livres</li><li data-i18n="gv3">Télévision et chaîne hi-fi</li><li data-i18n="gv4">Wi-Fi dans toute la maison</li><li data-i18n="gv5">Tapis de yoga</li></ul></div><div><h3 data-i18n="go_h">Dehors</h3><ul><li data-i18n="go1">Piscine privée au sel, chauffée par pompe à chaleur</li><li data-i18n="go2">Transats et parasols</li><li data-i18n="go3">Terrasses en pierre sur plusieurs niveaux</li><li data-i18n="go4">Grande table pour manger dehors</li><li data-i18n="go5">Loggia couverte avec barbecue au gaz</li><li data-i18n="go6">Terrasse de la maison d’amis sous une treille de vigne</li><li data-i18n="go7">Jardin et pelouse (non clôturés)</li></ul></div><div><h3 data-i18n="gp_h">Pratique</h3><ul><li data-i18n="gp1">Lave-linge, fer à repasser, séchoir à linge</li><li data-i18n="gp2">Chauffage central (géothermie)</li><li data-i18n="gp3">Détecteurs de fumée et de monoxyde de carbone, extincteur, trousse de secours</li><li data-i18n="gp4">Parking gratuit à la maison et sur la place du village</li><li data-i18n="gp5">Informations d’arrivée de notre équipe de Convivum</li><li class="no" data-i18n="gp6">Pas de climatisation : murs épais et ventilateurs aident par temps chaud</li><li class="no" data-i18n="gp7">Pas de sèche-linge</li><li class="no" data-i18n="gp8">Pas de caméras de surveillance</li></ul></div><div><h3 data-i18n="gr_h">Votre séjour</h3><ul><li data-i18n="gr1">Arrivée à partir de 16 h, départ avant 10 h</li><li data-i18n="gr2">Saison : 25 mars – 31 octobre</li><li data-i18n="gr3">Séjour minimum 4 nuits, 7 en juillet et août</li><li data-i18n="gr4">Jusqu’à 7 personnes, toute la propriété est à vous</li><li data-i18n="gr5">Jusqu’à 2 chiens, 75 € par séjour</li><li data-i18n="gr6">Enregistrement (CIN) : IT050027C25RW27RMD</li></ul></div><div><h3 data-i18n="gd_h">Nos guides</h3><ul><li data-i18n="gd1">Restaurant La Rocca : 1 minute à pied</li><li data-i18n="gd2">Supermarché à Pomarance : 15 minutes</li><li data-i18n="gd3">Volterra : 30 minutes</li><li data-i18n="gd4">La côte à Cecina : 45 minutes</li><li data-i18n="gd5">Sienne : 1 h 15</li><li data-i18n="gd6">Aéroport de Pise : 1 h 20 · Florence : 1 h 30</li></ul></div></div>
-    <div class="gl-foot"><a class="btn" href="#request" data-close data-i18n="nav_book">Réserver</a><a class="ghost" href="#photos" data-i18n="btn_photos">Galerie photos</a></div>
+    <div class="gl-foot"><a class="cta" href="#request" data-close data-i18n="nav_book">Réservation immédiate</a><a class="ghost" href="#photos" data-i18n="btn_photos">Galerie photos</a></div>
   </div></div>
 </div>
 
@@ -814,7 +821,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
 <aside class="faq" id="faq" hidden aria-labelledby="faq-h">
   <div class="faq-top"><h3 id="faq-h" data-i18n="faq_h">Questions et réponses</h3><button class="faq-x" id="faq-x" type="button" aria-label="Close"><span aria-hidden="true">×</span></button></div>
   <div class="faq-list">
-      <details><summary data-i18n="fq1">Comment réserver en direct ?</summary><p data-i18n="fa1">Indiquez vos dates dans le formulaire de la rubrique Tarifs. Si elles sont libres et que l’arrivée est dans un mois au moins, choisissez « Réserver maintenant » et réglez l’acompte de 30 % par carte : votre séjour est aussitôt confirmé. Vous pouvez aussi nous envoyer une demande ; nous nous efforçons de vous répondre sous 24 heures.</p></details>
+      <details><summary data-i18n="fq1">Comment réserver en direct ?</summary><p data-i18n="fa1">Indiquez vos dates dans le formulaire de la rubrique Tarifs. Si elles sont libres et que l’arrivée est dans un mois au moins, choisissez « Réservation immédiate » et réglez l’acompte de 30 % par carte : votre séjour est aussitôt confirmé. Vous pouvez aussi nous envoyer une demande ; nous nous efforçons de vous répondre sous 24 heures.</p></details>
       <details><summary data-i18n="fq2">Combien coûtera notre séjour ?</summary><p data-i18n="fa2">Saisissez vos dates dans le formulaire et cliquez sur « Voir le prix » : le montant total s’affiche aussitôt. Le ménage de fin de séjour, le linge de lit, les serviettes et le chauffage de la piscine sont inclus, sans aucuns frais de service.</p></details>
       <details><summary data-i18n="fq3">Quand pouvons-nous venir ?</summary><p data-i18n="fa3">La maison est ouverte du 25 mars au 31 octobre. Le calendrier de la rubrique Tarifs indique les dates libres.</p></details>
       <details><summary data-i18n="fq4">Combien de personnes peuvent séjourner ?</summary><p data-i18n="fa4">Jusqu’à sept : Maison principale – Chambre 1 (lit king size), Maison principale – Chambre 2 (lit queen size), Maison d’amis – Chambre (lit queen size), une banquette-lit intégrée au salon et un canapé-lit simple qui peut être installé dans n’importe quelle pièce. Un lit bébé est disponible.</p></details>
@@ -826,7 +833,7 @@ section[id]{scroll-margin-top:40px}#request{scroll-margin-top:96px}
       <details><summary data-i18n="fq10">Pouvez-vous organiser du yoga, un coach ou des randonnées ?</summary><p data-i18n="fa10">Les sentiers de randonnée partent du village, et l'équitation et les sources thermales sont tout près. Arianna &amp; Friends peuvent donner un cours de cuisine ou préparer le dîner à la maison, et yoga, pilates ou coach sportif peuvent venir à la maison avec quelques jours de préavis. Pour un massage, indiquez-le dans votre demande et nous vous dirons ce qui est possible.</p></details>
       <details><summary data-i18n="fq11">Et si nous devons annuler ?</summary><p data-i18n="fa11">En cas d’annulation jusqu’à 60 jours avant l’arrivée, nous vous remboursons intégralement l’acompte. Passé ce délai, les sommes versées ne sont pas remboursables, sauf si nous parvenons à relouer vos dates. Nous recommandons une assurance annulation.</p></details>
   </div>
-  <div class="faq-foot"><a class="btn" href="#request" id="faq-book" data-i18n="faq_book">Réserver</a><a href="mailto:dglaessl@gmail.com?subject=Casa%20La%20Fonte" data-i18n="faq_more">Autre chose ? Écrivez-nous</a><span class="wa-line"><span data-i18n="wa_or">ou sur WhatsApp :</span> <a class="wa" data-wa="14084420689" href="https://wa.me/14084420689" target="_blank" rel="noopener">Daniel</a> · <a class="wa" data-wa="16505268148" href="https://wa.me/16505268148" target="_blank" rel="noopener">Eva</a></span></div>
+  <div class="faq-foot"><a class="cta" href="#request" id="faq-book" data-i18n="faq_book">Réservation immédiate</a><a href="mailto:dglaessl@gmail.com?subject=Casa%20La%20Fonte" data-i18n="faq_more">Autre chose ? Écrivez-nous</a><span class="wa-line"><span data-i18n="wa_or">ou sur WhatsApp :</span> <a class="wa" data-wa="14084420689" href="https://wa.me/14084420689" target="_blank" rel="noopener">Daniel</a> · <a class="wa" data-wa="16505268148" href="https://wa.me/16505268148" target="_blank" rel="noopener">Eva</a></span></div>
 </aside>
 
 <div class="consent" id="consent" hidden role="dialog" aria-label="Cookies">
@@ -1001,7 +1008,5 @@ function spy(){var y=window.scrollY+window.innerHeight*0.35,cur=-1;secs.forEach(
  links.forEach(function(a,i){if(i===cur)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});}
 window.addEventListener("scroll",spy,{passive:true});spy();})();
 </script>
-<a class="sbar" id="sticky-check" href="#prices" data-i18n="hero_check" aria-hidden="true" tabindex="-1">Voir dates et prix</a>
-<script>(function(){var b=document.getElementById("sticky-check"),hero=document.getElementById("top"),pr=document.getElementById("prices");if(!b||!hero||!pr||!("IntersectionObserver" in window))return;var hv=true,pv=false;function u(){var on=!hv&&!pv;document.body.classList.toggle("sbar-on",on);b.setAttribute("aria-hidden",on?"false":"true");b.tabIndex=on?0:-1;}new IntersectionObserver(function(e){hv=e[0].isIntersecting;u();}).observe(hero);new IntersectionObserver(function(e){pv=e[0].isIntersecting;u();}).observe(pr);b.addEventListener("click",function(){if(typeof gtag==="function")gtag("event","sticky_check_click");});})();</script>
 </body>
 </html>
