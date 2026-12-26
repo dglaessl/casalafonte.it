@@ -914,7 +914,7 @@ function build(){
   q.innerHTML=(pet?'<span>'+t("q_pet")+': <b>'+eur(pet)+'</b></span>':'')+'<span>'+t("q_dep")+': <b>'+eur(dep)+'</b></span><span>'+(bal>today?f(t("q_bal"),{d:ds(bal)})+': <b>'+eur(cents(total-dep))+'</b>':t("q_now"))+'</span><span>'+(cx>today?f(t("q_cx"),{d:ds(cx)}):t("q_cx0"))+'</span>';}
   var smb=function(x){return x.slice(8)+"/"+x.slice(5,7)+"/"+x.slice(0,4);},bk=!!(window.CLF_INSTANT&&total&&!notes.length&&a>0&&a+c<=7&&di>isoAdd(new Date().toISOString().slice(0,10),30));
  document.getElementById("bookrow").hidden=!bk;document.getElementById("bk-dog").hidden=!dg;document.getElementById("request").classList.toggle("booking-on",bk);
- document.getElementById("booknow").href=bk?"https://booking.smoobu.com/9A1956940?apartmentId=3598895&arrivalDate="+smb(di)+"&departureDate="+smb(dout)+"&adults="+a+"&children="+c+"&loadForCurrentDate=true":"#";
+ document.getElementById("booknow").dataset.total=bk?total:0;document.getElementById("booknow").href=bk?"https://booking.smoobu.com/9A1956940?apartmentId=3598895&arrivalDate="+smb(di)+"&departureDate="+smb(dout)+"&adults="+a+"&children="+c+"&loadForCurrentDate=true":"#";
  mb.hidden=false;
  lastText=t("hello")+"\n\n"+f(t("body"),{in:ds(di),out:ds(dout),n:n>0?n:"?",a:a,c:c})+(dg?" "+f(t("body_dog"),{d:dg}):"")+(total?"\n"+t("est")+": "+eur(total):"")+(msg?"\n\n"+msg:"")+"\n\n"+t("sign")+"\n"+name+"\n"+email;
  mb.href="mailto:dglaessl@gmail.com?subject="+encodeURIComponent(t("subj"))+"&body="+encodeURIComponent(lastText);
@@ -956,7 +956,7 @@ function conv(m){ev("conversion",{send_to:"AW-18537138830/xeh3CMzIyakdEI6VmYdF",
 window.clfConv=conv;window.clfEv=ev;
 document.getElementById("mailbtn").addEventListener("click",function(){if(!window.CLF_REQ_URL)conv("request_form");});
 document.getElementById("copy").addEventListener("click",function(){conv("copy_message");});
-document.getElementById("booknow").addEventListener("click",function(){ev("begin_checkout",{currency:"EUR"});});
+(function(){var once=false;document.getElementById("booknow").addEventListener("click",function(){try{localStorage.setItem("clf-checkout",JSON.stringify({total:+this.dataset.total||0,at:Date.now()}));}catch(e){}ev("begin_checkout",{currency:"EUR"});if(once)return;once=true;ev("conversion",{send_to:"AW-18537138830/ulabCK67-9QdEI6VmYdF"});});})();
 /* Funnel steps (secondary conversions in Google Ads, not used for bidding): visitor saw the request form, visitor started filling it in. Each fires once per page view. */
 (function(){var f=document.getElementById("request");if(!f)return;var seen=false,started=false;
 function seenNow(){if(seen)return;seen=true;ev("conversion",{send_to:"AW-18537138830/ehVuCLX7nbUdEI6VmYdF"});ev("request_form_seen");}
