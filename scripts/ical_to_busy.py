@@ -8,7 +8,8 @@ Writes:
   busy.json    blocked nights for the website, as [start, end) pairs
   traum.ics    for Traum-Ferienwohnungen only. Traum treats the end date as the last night, so end
                dates are one day later here. Do not import it anywhere else.
-  direct.ics   website bookings made in Smoobu, for import into Airbnb. Dates that Smoobu itself took
+  direct.ics   website bookings made in Smoobu, for import into Airbnb and Vrbo
+               (direct-2/3/4.ics are identical copies for Airbnb). Dates that Smoobu itself took
                from Airbnb are left out: sending them back would keep cancelled bookings blocked for ever.
 """
 import datetime, json, os, re, sys, urllib.request
@@ -101,6 +102,10 @@ def main():
             print("Smoobu calendar could not be read, keeping the last dates:", type(err).__name__)
     direct = [(a, b) for a, b in direct if b >= today]
     write("direct.ics", ics(direct, "Website bookings", False))
+    # Airbnb reads each imported calendar only every 3 hours. It gets the same file under four names,
+    # linked at different times, so that one of them is read sooner.
+    for n in (2, 3, 4):
+        write("direct-%d.ics" % n, ics(direct, "Website bookings", False))
 
     airbnb = os.environ.get("AIRBNB_ICAL", "").strip()
     if not airbnb:

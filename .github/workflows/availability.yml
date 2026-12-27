@@ -30,7 +30,7 @@ jobs:
       - name: Commit if changed
         if: always()
         run: |
-          git add busy.json traum.ics direct.ics
+          git add busy.json traum.ics direct.ics direct-2.ics direct-3.ics direct-4.ics
           if ! git diff --cached --quiet; then
             git config user.name "availability-bot"
             git config user.email "actions@users.noreply.github.com"
