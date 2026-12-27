@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
+    inputs:
+      allow_big_release:
+        description: "Smoobu mode only: type 1 to let this one run free more than 45 blocked nights"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -24,13 +29,16 @@ jobs:
       - name: Read calendars
         id: read
         env:
+          # airbnb = Airbnb is the master calendar; smoobu = Smoobu is (after the direct connection).
+          CALENDAR_MASTER: airbnb
+          ALLOW_BIG_RELEASE: ${{ inputs.allow_big_release }}
           AIRBNB_ICAL: ${{ secrets.AIRBNB_ICAL }}
           SMOOBU_ICAL: ${{ secrets.SMOOBU_ICAL }}
         run: python scripts/ical_to_busy.py
       - name: Commit if changed
         if: always()
         run: |
-          git add busy.json traum.ics direct.ics direct-2.ics direct-3.ics direct-4.ics
+          git add busy.json traum.ics direct.ics direct-2.ics direct-3.ics direct-4.ics vrbo.ics
           if ! git diff --cached --quiet; then
             git config user.name "availability-bot"
             git config user.email "actions@users.noreply.github.com"
