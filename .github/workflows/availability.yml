@@ -30,7 +30,7 @@ jobs:
         id: read
         env:
           # airbnb = Airbnb is the master calendar; smoobu = Smoobu is (after the direct connection).
-          CALENDAR_MASTER: airbnb
+          CALENDAR_MASTER: smoobu
           ALLOW_BIG_RELEASE: ${{ inputs.allow_big_release }}
           AIRBNB_ICAL: ${{ secrets.AIRBNB_ICAL }}
           SMOOBU_ICAL: ${{ secrets.SMOOBU_ICAL }}
