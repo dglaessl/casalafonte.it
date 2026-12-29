@@ -986,6 +986,17 @@ f.addEventListener("focusin",start);f.addEventListener("input",start);})();
 document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){if(a.id!=="mailbtn")a.addEventListener("click",function(){ev("contact",{method:"email"});});});
 /* WhatsApp contact clicks: own conversion action in the "Contact" goal (not used by the campaign for bidding). Fires once per page view. */
 (function(){var w=false;document.querySelectorAll("a.wa").forEach(function(a){a.addEventListener("click",function(){ev("contact",{method:"whatsapp"});if(w)return;w=true;ev("conversion",{send_to:"AW-18537138830/t2GmCPbts7kdEI6VmYdF"});});});})();
+/* Funnel counter without cookies: one anonymous row per step and page view (step, language, phone or desktop, arrived from an ad or not). No ID, no cookie, nothing stored in the browser. Rows land in the "Funnel" tab of the request sheet. */
+(function(){var U=window.CLF_REQ_URL;if(!U||!window.fetch)return;var done={},ad=/[?&](gclid|gbraid|wbraid)=/.test(location.search)?"ad":"other";
+function step(s){if(done[s])return;done[s]=1;try{fetch(U,{method:"POST",mode:"no-cors",credentials:"omit",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"step",s:s,lang:document.documentElement.lang||"en",dev:window.matchMedia&&matchMedia("(max-width:720px)").matches?"m":"d",src:ad})}).catch(function(){});}catch(e){}}
+setTimeout(function(){if(document.visibilityState!=="hidden")step("visit");},4000);
+var fi=document.getElementById("f-in"),fo=document.getElementById("f-out"),es=document.getElementById("est"),bn=document.getElementById("booknow");
+function chk(){if(fi&&fo&&fi.value&&fo.value)step("dates");if(es&&es.className!=="err"&&/\u20ac/.test(es.textContent))step("price");}
+[fi,fo].forEach(function(el){if(el){el.addEventListener("change",chk);el.addEventListener("input",chk);}});
+if(es&&"MutationObserver" in window)new MutationObserver(chk).observe(es,{childList:true,characterData:true,subtree:true,attributes:true});
+if(bn)bn.addEventListener("click",function(){step("book");});
+var oc=window.clfConv;window.clfConv=function(m){if(m==="request_sent")step("sent");return oc.apply(this,arguments);};
+})();
 })();
 </script>
 <script>

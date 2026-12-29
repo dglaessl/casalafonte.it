@@ -14,6 +14,7 @@ const LANGS = ['en', 'de', 'it', 'nl', 'da', 'fr'];
 function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (d.t === 'step') return step_(d);                               // anonymous funnel counter, see step_()
     if (d.hp) return out_({ ok: true });                                // honeypot: a bot filled the hidden field
     const email = String(d.email || '').trim().slice(0, 120);
     const name = String(d.name || '').replace(/[^\p{L}\p{M}\s'.\-]/gu, '').trim().slice(0, 60);
@@ -44,6 +45,26 @@ function doPost(e) {
     console.error(err);
     return out_({ ok: false, error: 'server' });
   }
+}
+
+/**
+ * Funnel counter: the website posts one anonymous row per step and page view.
+ * Stored: time, step, language, phone or desktop, arrived from an ad or not. No name, no address, no ID.
+ * Steps: visit (page open for 4 seconds), dates (both dates chosen), price (a price was shown),
+ * book ("Book instantly" pressed), sent (request form sent).
+ */
+const STEPS = ['visit', 'dates', 'price', 'book', 'sent'];
+function step_(d) {
+  if (STEPS.indexOf(d.s) < 0 || !limit_('steps', 5000, 21600)) return out_({ ok: true });
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName('Funnel');
+  if (!sh) {
+    sh = ss.insertSheet('Funnel');
+    sh.appendRow(['Time', 'Step', 'Language', 'Device', 'Source']);
+    sh.setFrozenRows(1);
+  }
+  sh.appendRow([new Date(), d.s, LANGS.indexOf(d.lang) >= 0 ? d.lang : 'en', d.dev === 'm' ? 'phone' : 'desktop', d.src === 'ad' ? 'ad' : 'other']);
+  return out_({ ok: true });
 }
 
 function doGet() { return out_({ ok: true, service: 'casa-la-fonte-requests' }); }
